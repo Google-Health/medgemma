@@ -34,7 +34,7 @@ class ImageDimensionUtilsTest(parameterized.TestCase):
         }
     }
     test = image_dimension_utils.get_resize_image_dimensions(val)
-    self.assertEqual((test.width, test.height), (10, 20))  # pytype: disable=attribute-error
+    self.assertEqual((test.width, test.height), (10, 20))  # pyrefly: ignore[missing-attribute]
 
   def test_get_resize_image_dimensions_returns_none(self):
     self.assertIsNone(image_dimension_utils.get_resize_image_dimensions({}))
@@ -133,7 +133,7 @@ class ImageDimensionUtilsTest(parameterized.TestCase):
         }
     }
     dim = image_dimension_utils.get_resize_image_dimensions(val, 15)
-    self.assertEqual((dim.width, dim.height), (15, 10))  # pytype: disable=attribute-error
+    self.assertEqual((dim.width, dim.height), (15, 10))  # pyrefly: ignore[missing-attribute]
 
   @parameterized.named_parameters([
       dict(

@@ -209,7 +209,7 @@ def _decode_open_slide_image(
         patch_coordinate_module.PatchCoordinate(0, 0, width, height)
     ]
   try:
-    slide_color_profile = slide.color_profile  # pytype: disable=attribute-error
+    slide_color_profile = slide.color_profile  # pyrefly: ignore[missing-attribute]
   except AttributeError:
     slide_color_profile = None
   icc_profile_image_transformation = _create_icc_profile_image_transformation(

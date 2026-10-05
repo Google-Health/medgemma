@@ -304,15 +304,13 @@ def _get_encapsulated_dicom_frame_bytes(
     number_of_frames = 1
   if number_of_frames < 1:
     return iter([])
-  # pytype: disable=module-attr
   if _PYDICOM_MAJOR_VERSION <= 2:
     return pydicom.encaps.generate_pixel_data_frame(
         ds.PixelData, number_of_frames
     )
-  return pydicom.encaps.generate_frames(
+  return pydicom.encaps.generate_frames(  # pyrefly: ignore[missing-attribute]
       ds.PixelData, number_of_frames=number_of_frames
   )
-  # pytype: enable=module-attr
 
 
 @dataclasses.dataclass(frozen=True)
@@ -416,18 +414,16 @@ def norm_cxr_imaging(
     ds: pydicom.FileDataset,
 ) -> np.ndarray:
   """Applies data handling from pydicom."""
-  # pytype: disable=module-attr
   try:
     if _PYDICOM_MAJOR_VERSION <= 2:
       pixel_array = pydicom.pixels.processing.apply_modality_lut(arr, ds)
     else:
-      pixel_array = pydicom.pixels.apply_modality_lut(arr, ds)
+      pixel_array = pydicom.pixels.apply_modality_lut(arr, ds)  # pyrefly: ignore[missing-attribute]
   except TypeError:
     # If rescale slope and intercept are not defined, pydicom raises a
     # TypeError. pixel data is not altered by the LUT, we can use the original
     # pixel array.
     pixel_array = arr
-  # pytype: enable=module-attr
   # Rescale imaging dynamic range to be across the full bit range.
   pixel_array = _rescale_cxr_dynamic_range(pixel_array)
   if ds.PhotometricInterpretation == MONOCHROME1:

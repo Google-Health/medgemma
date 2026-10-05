@@ -70,19 +70,19 @@ class AbstractHandlerTest(parameterized.TestCase):
   def test_input_file_iterator_iobytes(self, source):
     input_file_iterator = abstract_handler.InputFileIterator(source)
     test_iter = iter(input_file_iterator)
-    self.assertEqual(next(test_iter).read(), b'1')  # pytype: disable=attribute-error
+    self.assertEqual(next(test_iter).read(), b'1')  # pyrefly: ignore[missing-attribute]
     self.assertFalse(input_file_iterator.iteration_completed)
-    self.assertEqual(next(test_iter).read(), b'1')  # pytype: disable=attribute-error
-    self.assertFalse(input_file_iterator.iteration_completed)
-    input_file_iterator.processed_file()
-    self.assertEqual(next(test_iter).read(), b'2')  # pytype: disable=attribute-error
+    self.assertEqual(next(test_iter).read(), b'1')  # pyrefly: ignore[missing-attribute]
     self.assertFalse(input_file_iterator.iteration_completed)
     input_file_iterator.processed_file()
-    self.assertEqual(next(test_iter).read(), b'3')  # pytype: disable=attribute-error
+    self.assertEqual(next(test_iter).read(), b'2')  # pyrefly: ignore[missing-attribute]
     self.assertFalse(input_file_iterator.iteration_completed)
-    self.assertEqual(next(test_iter).read(), b'3')  # pytype: disable=attribute-error
+    input_file_iterator.processed_file()
+    self.assertEqual(next(test_iter).read(), b'3')  # pyrefly: ignore[missing-attribute]
     self.assertFalse(input_file_iterator.iteration_completed)
-    self.assertEqual(next(test_iter).read(), b'3')  # pytype: disable=attribute-error
+    self.assertEqual(next(test_iter).read(), b'3')  # pyrefly: ignore[missing-attribute]
+    self.assertFalse(input_file_iterator.iteration_completed)
+    self.assertEqual(next(test_iter).read(), b'3')  # pyrefly: ignore[missing-attribute]
     self.assertFalse(input_file_iterator.iteration_completed)
     input_file_iterator.processed_file()
     with self.assertRaises(StopIteration):

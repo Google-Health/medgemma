@@ -65,17 +65,13 @@ def _get_compressed_dicom_frame_bytes(
   if number_of_frames < 1:
     raise data_accessor_errors.DicomError('Invalid number of frames in DICOM.')
   if _PYDICOM_MAJOR_VERSION <= 2:
-    # pytype: disable=module-attr
     frame_bytes_generator = pydicom.encaps.generate_pixel_data_frame(
         dcm.PixelData, number_of_frames
     )
-    # pytype: enable=module-attr
   else:
-    # pytype: disable=module-attr
-    frame_bytes_generator = pydicom.encaps.generate_frames(
+    frame_bytes_generator = pydicom.encaps.generate_frames(  # pyrefly: ignore[missing-attribute]
         dcm.PixelData, number_of_frames=number_of_frames
     )
-    # pytype: enable=module-attr
   return [frame_bytes for frame_bytes in frame_bytes_generator]
 
 
@@ -367,7 +363,7 @@ class WsiDicomHandler(abstract_handler.AbstractHandler):
           ):
             return
         if isinstance(file_path, io.BytesIO):
-          file_path.seek(0)  # pytype: disable=attribute-error
+          file_path.seek(0)
         with pydicom.dcmread(file_path) as dcm:
           try:
             number_of_frames = int(dcm.NumberOfFrames)
