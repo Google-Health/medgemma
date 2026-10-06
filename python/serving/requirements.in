@@ -7,7 +7,9 @@ requests-mock~=1.9.3
 #requests~=2.32.3
 transformers
 #mock~=5.1.0
+urllib3>=2.8.0
 
 -r ../data_accessors/requirements.in
 -r serving_framework/requirements.in
 -r serving_framework/triton/requirements.in
+
