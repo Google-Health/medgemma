@@ -8,6 +8,7 @@ requests-mock~=1.9.3
 transformers
 #mock~=5.1.0
 urllib3>=2.8.0
+python-rapidjson<=1.25
 
 -r ../data_accessors/requirements.in
 -r serving_framework/requirements.in
