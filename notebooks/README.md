@@ -55,3 +55,11 @@
 *   [Analyze Whole Slide Digital Pathology Imaging - Model Garden](high_dimensional_pathology_model_garden.ipynb) -
     Presents how to use digital pathology whole slide imaging to prompt MedGemma
     1.5 running on VertexAI.
+
+## New with MedGemma 2.0
+
+*   [Lab report concept extraction with Hugging Face](lab_report_concept_extraction_with_hugging_face.ipynb) -
+    Standalone single-document example illustrating how to prompt MedGemma 2.0
+    using Hugging Face libraries to extract structured clinical concepts
+    (metadata, panels, lab tests, specimens, methods, and reference ranges)
+    from a Laboratory Report.
