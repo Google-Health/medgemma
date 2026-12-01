@@ -735,7 +735,7 @@ def _process_mri_modality_images(
     dcm, img = dicom_images.peek_image()
     modality = _get_dicom_modality(dcm)
     dicom_source_utils.validate_modality_supported(modality)
-    if dcm.Modality != _MODALITY.MR or not _same_acquisition(
+    if modality != _MODALITY.MR or not _same_acquisition(
         buffered_dicom, dcm
     ):
       return abstract_data_accessor.DataAcquisition(
