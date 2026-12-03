@@ -20,6 +20,7 @@ import numpy as np
 from data_accessors import data_accessor_const
 from data_accessors import data_accessor_errors
 from data_accessors.utils import image_dimension_utils
+from data_accessors.utils import patch_coordinate
 
 _InstanceJsonKeys = data_accessor_const.InstanceJsonKeys
 
@@ -220,6 +221,31 @@ class ImageDimensionUtilsTest(parameterized.TestCase):
     )
     self.assertEqual(out_image.shape, expected_shape)
     self.assertEqual(out_image.dtype, dtype)
+
+  def test_get_projected_patch_without_projected_dimensions(self):
+    pc = patch_coordinate.PatchCoordinate(
+        x_origin=2, y_origin=3, width=10, height=20
+    )
+    projected = image_dimension_utils.get_projected_patch(
+        pc,
+        source_level_width=100,
+        source_level_height=100,
+        projected_level_dimensions=None,
+    )
+    self.assertEqual(projected.start_x, 2)
+    self.assertEqual(projected.start_y, 3)
+    self.assertEqual(projected.projected_read_width, 10)
+    self.assertEqual(projected.projected_read_height, 20)
+    self.assertEqual(projected.rescale_width, 10)
+    self.assertEqual(projected.rescale_height, 20)
+    self.assertEqual(projected.clip_start_x, 0)
+    self.assertEqual(projected.clip_start_y, 0)
+
+    memory = np.arange(20 * 10 * 3, dtype=np.uint8).reshape((20, 10, 3))
+    resized = image_dimension_utils.resize_projected_patch(
+        pc, projected, memory
+    )
+    np.testing.assert_array_equal(resized, memory)
 
 
 if __name__ == '__main__':
