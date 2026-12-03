@@ -1,65 +1,53 @@
-# MedGemma Notebooks
+# MedGemma notebooks
 
-*   [Quick start with Hugging Face](quick_start_with_hugging_face.ipynb) -
-    Example of generating responses from medical text and images by running the
-    model locally from Hugging Face.
+## Quickstart
 
-*   [Quick start with Model Garden](quick_start_with_model_garden.ipynb) -
-    Example of serving the model on
-    [Vertex AI](https://cloud.google.com/vertex-ai/docs/predictions/overview)
-    and using Vertex AI APIs to generate responses from medical text and images
-    in online or batch workflows.
+| Notebook | Description |
+| --- | --- |
+| [Quick start with Hugging Face](quick_start_with_hugging_face.ipynb) | Example of generating responses from medical text and images by running the model locally with Hugging Face. |
+| [Quick start with Model Garden](quick_start_with_model_garden.ipynb) | Example of serving the model on [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions) and using Agent Platform APIs to generate responses from medical text and images in online workflows. |
 
-*   [Fine-tune with Hugging Face](fine_tune_with_hugging_face.ipynb) - Example
-    of fine-tuning the model with Low-Rank Adaptation Supervised Fine-tuning
-    (SFT) and LoRA using Hugging Face libraries.
+## Inference
 
-*   [Quick start with Digital Imaging and Communications in Medicine (DICOM)](quick_start_with_dicom.ipynb) -
-    Example of using DICOM-aware MedGemma deployments which can handle medical
-    image retrieval and pre-processing on the server side.
+| Notebook | Description |
+| --- | --- |
+| [Chest X-ray anatomy localization with Hugging Face](cxr_anatomy_localization_with_hugging_face.ipynb) | Illustrates how to perform a localization task using Hugging Face libraries and running the model locally. |
+| [Chest X-ray longitudinal comparison with Hugging Face](cxr_longitudinal_comparison_with_hugging_face.ipynb) | Walks through how to perform longitudinal comparison of chest X-ray (CXR) images using Hugging Face libraries and running the model locally. |
+| [Lab report concept extraction with Hugging Face](lab_report_concept_extraction_with_hugging_face.ipynb) | Standalone single-document example illustrating how to prompt MedGemma 2 using Hugging Face libraries to extract structured clinical concepts (metadata, panels, lab tests, specimens, methods, and reference ranges) from a Laboratory Report. |
 
-*   [Electronic Health Record (EHR) Navigator Agent](ehr_navigator_agent.ipynb) -
-    Demonstration of an AI agent using MedGemma to intelligently navigate
-    patients' large and complex EHR data in Fast Healthcare Interoperability
-    Resources (FHIR) format.
+## Fine-tuning
 
-*   [Reinforcement learning with Hugging Face](reinforcement_learning_with_hugging_face.ipynb) - Example of
-    fine-tuning the model using reinforcement learning, a tuning method of
-    tuning that is particularly effective at learning complex tasks without
-    compromising existing model abilities.
+| Notebook | Description |
+| --- | --- |
+| [Supervised fine-tuning with Hugging Face](supervised_fine_tuning_with_hugging_face.ipynb) | Example of fine-tuning the model with Supervised Fine-tuning (SFT) and Low-Rank Adaptation (LoRA) using Hugging Face libraries. |
+| [Reinforcement learning with Hugging Face](reinforcement_learning_with_hugging_face.ipynb) | Example of fine-tuning the model using reinforcement learning, a tuning method that is effective at learning complex tasks without compromising existing model abilities. |
 
-## New with MedGemma 1.5
+## Demos
 
-*   [Chest X-ray anatomy localization](cxr_anatomy_localization_with_hugging_face.ipynb) -
-    Illustrates how to perform a localization task with MedGemma 1.5 using
-    Hugging Face libraries and running the model locally.
+| Notebook | Description |
+| --- | --- |
+| [Clinical literature retrieval and grounding](clinical_literature_retrieval_and_grounding.ipynb) | Example of retrieving peer-reviewed PubMed Central Open Access literature with EmbeddingGemma and synthesizing grounded clinical answers with inline citations. |
 
-*   [Chest X-ray longitudinal comparison](cxr_longitudinal_comparison_with_hugging_face.ipynb) -
-    Walks through how to perform longitudinal comparison of chest X-ray (CXR)
-    images with MedGemma 1.5 using Hugging Face libraries and running the model
-    locally.
+## Evaluation
 
-*   [Analyze Computed Tomography (CT) Imaging - Hugging Face](high_dimensional_ct_hugging_face.ipynb) -
-    Explores how 3D representation of computed tomography (CT) imaging can be
-    used to prompt a locally running MedGemma 1.5 using the Hugging Face
-    libraries.
+| Notebook | Description |
+| --- | --- |
+| [Evaluate on medical question answering (MedQA)](evaluate_on_medqa.ipynb) | Demonstrates how to evaluate the model on the MedQA dataset using vLLM. |
 
-*   [Analyze Computed Tomography (CT) Imaging - Model Garden](high_dimensional_ct_model_garden.ipynb) -
-    Showcases how 3D representation of computed tomography (CT) imaging can be
-    used to prompt MedGemma 1.5 running on Vertex AI.
+## On-device with LiteRT-LM
 
-*   [Analyze Whole Slide Digital Pathology Imaging - Hugging Face](high_dimensional_pathology_hugging_face.ipynb) -
-    Demonstrates how to use digital pathology whole slide imaging to prompt a
-    locally running MedGemma 1.5 using the Hugging Face libraries.
+| Notebook | Description |
+| --- | --- |
+| [Fine-tune on a multimodal task and convert to LiteRT-LM](fine_tune_multimodal_and_convert_to_litert_lm.ipynb) | Example of fine-tuning the model on a multimodal vision-text task with LoRA SFT and converting the custom model to `.litertlm` format. |
+| [Fine-tune on a text task and convert to LiteRT-LM](fine_tune_text_and_convert_to_litert_lm.ipynb) | Example of fine-tuning the model on a text task with LoRA SFT or RL and converting the custom model to `.litertlm` format. |
+| [Test fine-tuned model inference with LiteRT-LM](test_inference_with_litert_lm.ipynb) | Test a custom `.litertlm` model tuned with the [multimodal fine-tuning notebook](fine_tune_multimodal_and_convert_to_litert_lm.ipynb) using the LiteRT-LM CLI, a local OpenAI-compatible server, an in-notebook playground, and the LiteRT-LM web chat demo. |
+| [Convert a fine-tuned model to LiteRT-LM for Google Tensor G6 NPU](convert_to_litert_lm_for_npu.ipynb) | Export a fine-tuned model to LiteRT, compile it ahead of time (AOT) for the Google Tensor G6 NPU, and package it into a `.litertlm` bundle for on-device deployment on Pixel 11. |
 
-*   [Analyze Whole Slide Digital Pathology Imaging - Model Garden](high_dimensional_pathology_model_garden.ipynb) -
-    Presents how to use digital pathology whole slide imaging to prompt MedGemma
-    1.5 running on VertexAI.
+## MedGemma 1.5 notebooks
 
-## New with MedGemma 2.0
-
-*   [Lab report concept extraction with Hugging Face](lab_report_concept_extraction_with_hugging_face.ipynb) -
-    Standalone single-document example illustrating how to prompt MedGemma 2.0
-    using Hugging Face libraries to extract structured clinical concepts
-    (metadata, panels, lab tests, specimens, methods, and reference ranges)
-    from a Laboratory Report.
+| Notebook | Description |
+| --- | --- |
+| [Analyze Computed Tomography (CT) images with Hugging Face](1.5/high_dimensional_ct_hugging_face.ipynb) | Explores how to use 3D representations of computed tomography (CT) imaging to prompt a locally running MedGemma 1.5 using the Hugging Face libraries. |
+| [Analyze Computed Tomography (CT) images with Model Garden](1.5/high_dimensional_ct_model_garden.ipynb) | Showcases how to use 3D representations of computed tomography (CT) imaging to prompt MedGemma 1.5 running on Vertex AI. |
+| [Analyze Whole Slide Digital Pathology images with Hugging Face](1.5/high_dimensional_pathology_hugging_face.ipynb) | Demonstrates how to use digital pathology whole slide images to prompt a locally running MedGemma 1.5 using the Hugging Face libraries. |
+| [Analyze Whole Slide Digital Pathology images with Model Garden](1.5/high_dimensional_pathology_model_garden.ipynb) | Presents how to use digital pathology whole slide images to prompt MedGemma 1.5 running on Vertex AI. |
