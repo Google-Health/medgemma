@@ -1,0 +1,96 @@
+# Copyright 2026 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medgemma-edge"
+version = "0.1.0"
+description = "Narrow, illustrative offline reference agent: MedGemma 2 E4B on LiteRT-LM"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "MedGemma Agent Contributors" }]
+keywords = ["medgemma", "gemma", "litert", "on-device", "edge", "offline", "healthcare"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Healthcare Industry",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+# Deliberately tiny: the LiteRT-LM runtime (runs the model in-process, no server)
+# and huggingface_hub (one-time model download); remaining functionality uses stdlib.
+dependencies = [
+  "litert-lm-api>=0.19.0",
+  "huggingface_hub>=0.25.0",
+]
+
+[project.optional-dependencies]
+# Render PDF pages for `extract --document x.pdf` (PNG/JPEG inputs do not need this extra).
+# For `mdt` (requires Python 3.11+), run `./install.sh` (installs
+# Google-Health/medical-data-toolkit's own requirements-core.txt / requirements-kb.txt
+# and google-fhir-r4).
+pdf = ["pypdfium2>=4.30", "Pillow>=10.0"]
+# Build a new guideline index from a PDF with scripts/build_guideline_index.py.
+guidelines-build = [
+  "docling>=2.0.0",
+  "chonkie[semantic]>=1.7.0",
+  "numpy>=1.26.0",
+  "pypdf>=4.0",
+]
+# Transcribe dictation with `python -m medgemma_edge transcribe` (src/medgemma_edge/transcribe.py).
+medasr = [
+  # google/medasr: Google Health AI Conformer-CTC ASR model (105M params).
+  # CPU-only install: pip install torch --index-url https://download.pytorch.org/whl/cpu
+  # GPU install: pip install torch (default, CUDA-enabled)
+  "torch>=2.3.0",
+  # MedASR requires transformers >= 5.0 (model card). Audio is read with the stdlib wave module.
+  "transformers>=5.0.0",
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0",
+  "mypy>=1.10.0",
+]
+
+[project.scripts]
+medgemma-edge = "medgemma_edge.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true

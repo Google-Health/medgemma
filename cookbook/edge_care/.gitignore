@@ -1,0 +1,16 @@
+# Local environment and tool caches — never commit these.
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+outputs/
+data/guidelines/*.sqlite
+data/guidelines/*.CARD.md
+data/guidelines/*.pdf

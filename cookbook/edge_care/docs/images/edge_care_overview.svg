@@ -1,0 +1,67 @@
+<!-- Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 268" width="840" height="268" role="img" aria-label="edge_care building blocks in one offline Python process: tool calling (question, MedGemma 2, Python function, answer); guideline retrieval (PDF, local index, top passages, cited answer); document understanding (photo or PDF, MedGemma 2, JSON or FHIR R4); speech hand-off (audio, MedASR, person reviews, MedGemma 2).">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <g font-family="Google Sans, Roboto, Arial, sans-serif">
+  <rect x="2" y="2" width="836" height="264" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="24" y="18" width="134.6" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="91.3" y="35.5" font-size="11" fill="#1D4ED8" font-weight="700" text-anchor="middle">edge_care · OFFLINE</text>
+  <text x="172.6" y="36.0" font-size="13" fill="#334155" font-weight="600">One Python process · MedGemma 2 E4B + EmbeddingGemma 2 on LiteRT-LM · MedASR</text>
+  <rect x="24" y="60" width="388" height="92" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <text x="40.0" y="84.0" font-size="13" fill="#1E3A8A" font-weight="700">Tool calling</text>
+  <text x="40.0" y="102.0" font-size="10.8" fill="#334155">Delegates numbers and rule lookups to Python functions.</text>
+  <rect x="40.0" y="114" width="61.5" height="24" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="70.7" y="130.0" font-size="10.5" fill="#1E3A8A" font-weight="600" text-anchor="middle">Question</text>
+  <line x1="104.5" y1="126.0" x2="116.5" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="119.5" y="114" width="84.3" height="24" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="161.6" y="130.0" font-size="10.5" fill="#1E3A8A" font-weight="600" text-anchor="middle">MedGemma 2</text>
+  <line x1="206.8" y1="126.0" x2="218.8" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <rect x="221.8" y="114" width="95.9" height="24" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="269.7" y="130.0" font-size="10.5" fill="#1E3A8A" font-weight="600" text-anchor="middle">Python function</text>
+  <line x1="320.7" y1="126.0" x2="332.7" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="335.7" y="114" width="53.9" height="24" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="362.6" y="130.0" font-size="10.5" fill="#1E3A8A" font-weight="600" text-anchor="middle">Answer</text>
+  <rect x="428" y="60" width="388" height="92" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.4"/>
+  <text x="444.0" y="84.0" font-size="13" fill="#14532D" font-weight="700">Guideline retrieval</text>
+  <text x="444.0" y="102.0" font-size="10.8" fill="#334155">Retrieves local passages with page numbers, or abstains.</text>
+  <rect x="444.0" y="114" width="37.0" height="24" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="462.5" y="130.0" font-size="10.5" fill="#14532D" font-weight="600" text-anchor="middle">PDF</text>
+  <line x1="484.0" y1="126.0" x2="496.0" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="499.0" y="114" width="73.8" height="24" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="535.9" y="130.0" font-size="10.5" fill="#14532D" font-weight="600" text-anchor="middle">Local index</text>
+  <line x1="575.8" y1="126.0" x2="587.8" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="590.8" y="114" width="85.2" height="24" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="633.4" y="130.0" font-size="10.5" fill="#14532D" font-weight="600" text-anchor="middle">Top passages</text>
+  <line x1="679.0" y1="126.0" x2="691.0" y2="126.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="694.0" y="114" width="81.3" height="24" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="734.7" y="130.0" font-size="10.5" fill="#14532D" font-weight="600" text-anchor="middle">Cited answer</text>
+  <rect x="24" y="164" width="388" height="92" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.4"/>
+  <text x="40.0" y="188.0" font-size="13" fill="#4C1D95" font-weight="700">Document understanding</text>
+  <text x="40.0" y="206.0" font-size="10.8" fill="#334155">Maps photos and PDFs into JSON or FHIR R4 shapes.</text>
+  <rect x="40.0" y="218" width="83.1" height="24" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="81.5" y="234.0" font-size="10.5" fill="#4C1D95" font-weight="600" text-anchor="middle">Photo or PDF</text>
+  <line x1="126.1" y1="230.0" x2="138.1" y2="230.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="141.1" y="218" width="84.3" height="24" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="183.2" y="234.0" font-size="10.5" fill="#4C1D95" font-weight="600" text-anchor="middle">MedGemma 2</text>
+  <line x1="228.3" y1="230.0" x2="240.3" y2="230.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="243.3" y="218" width="101.8" height="24" rx="12" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="294.2" y="234.0" font-size="10.5" fill="#4C1D95" font-weight="600" text-anchor="middle">JSON or FHIR R4</text>
+  <rect x="428" y="164" width="388" height="92" rx="10" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.4"/>
+  <text x="444.0" y="188.0" font-size="13" fill="#92400E" font-weight="700">Speech hand-off</text>
+  <text x="444.0" y="206.0" font-size="10.8" fill="#334155">Audio goes to MedASR; reviewed text goes to the LLM.</text>
+  <rect x="444.0" y="218" width="45.7" height="24" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="466.9" y="234.0" font-size="10.5" fill="#92400E" font-weight="600" text-anchor="middle">Audio</text>
+  <line x1="492.7" y1="230.0" x2="504.7" y2="230.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="507.7" y="218" width="59.2" height="24" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="537.3" y="234.0" font-size="10.5" fill="#92400E" font-weight="600" text-anchor="middle">MedASR</text>
+  <line x1="569.9" y1="230.0" x2="581.9" y2="230.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="584.9" y="218" width="93.0" height="24" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="631.4" y="234.0" font-size="10.5" fill="#92400E" font-weight="600" text-anchor="middle">Person reviews</text>
+  <line x1="680.9" y1="230.0" x2="692.9" y2="230.0" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="695.9" y="218" width="84.3" height="24" rx="12" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="738.1" y="234.0" font-size="10.5" fill="#92400E" font-weight="600" text-anchor="middle">MedGemma 2</text>
+  </g>
+</svg>

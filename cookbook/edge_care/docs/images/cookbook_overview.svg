@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 180" width="840" height="180" role="img" aria-label="HAI-DEF open models (MedGemma, MedASR, and more with model cards and terms of use at goo.gle/hai-def) and HAI-DEF recipes (small Python reference code with sample data, tests, and illustrative sample output in the catalog below).">
+  <g font-family="Google Sans, Roboto, Arial, sans-serif">
+    <rect x="8" y="8" width="400" height="164" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="28" y="24" width="106" height="22" rx="11" fill="#EFF6FF" stroke="#BFDBFE"/>
+    <text x="81" y="38.5" font-size="10.5" fill="#1D4ED8" font-weight="700" text-anchor="middle">PICK A MODEL</text>
+    <text x="28" y="70" font-size="15.5" fill="#202124" font-weight="700">HAI-DEF open models</text>
+    <text x="28" y="92" font-size="12" fill="#5F6368">MedGemma, MedASR, and more: open health AI</text>
+    <text x="28" y="110" font-size="12" fill="#5F6368">models with model cards and terms of use.</text>
+    <text x="28" y="154" font-size="11.5" fill="#1D4ED8" font-weight="600">goo.gle/hai-def</text>
+
+    <rect x="432" y="8" width="400" height="164" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <rect x="452" y="24" width="132" height="22" rx="11" fill="#F0FDF4" stroke="#BBF7D0"/>
+    <text x="518" y="38.5" font-size="10.5" fill="#15803D" font-weight="700" text-anchor="middle">EXPLORE A RECIPE</text>
+    <text x="452" y="70" font-size="15.5" fill="#202124" font-weight="700">HAI-DEF recipes</text>
+    <text x="452" y="92" font-size="12" fill="#5F6368">Small Python reference code: one technical</text>
+    <text x="452" y="110" font-size="12" fill="#5F6368">problem per recipe, with sample data, tests,</text>
+    <text x="452" y="128" font-size="12" fill="#5F6368">and illustrative sample output.</text>
+    <text x="452" y="154" font-size="11.5" fill="#15803D" font-weight="600">See catalog below</text>
+  </g>
+</svg>

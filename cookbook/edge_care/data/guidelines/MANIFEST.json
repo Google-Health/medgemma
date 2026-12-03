@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "description": "Declarative clinical guideline source metadata and chunking recipe for medgemma_edge. External PDFs are downloaded, SHA-256 verified, and indexed locally on setup.",
+  "generated_by": "medgemma_edge.guideline_index (CLI wrapper: scripts/build_guideline_index.py)",
+  "runtime_deps": [
+    "litert-lm-api>=0.19.0",
+    "stdlib:sqlite3"
+  ],
+  "build_deps": [
+    "docling>=2.0.0",
+    "chonkie[semantic]>=1.7.0",
+    "numpy>=1.26.0",
+    "pypdf>=4.0 (fallback extractor; --reembed needs no extra deps)"
+  ],
+  "chunking": {
+    "strategy": "corpus-agnostic SemanticChunker (chonkie[semantic]) backed by LiteRT-LM EmbeddingGemma 2",
+    "chunk_size_words": 512,
+    "semantic_threshold": 0.7,
+    "similarity_window": 3,
+    "min_sentences_per_chunk": 3,
+    "min_characters_per_sentence": 40,
+    "sentence_delimiters": [
+      "\n\n",
+      ". ",
+      ".\n",
+      "! ",
+      "!\n",
+      "? ",
+      "?\n"
+    ],
+    "sentence_similarity_prefix": "task: sentence similarity | query: ",
+    "pdf_text_normalisation": "de-hyphenation across line breaks, line unwrapping, bullet/glyph cleanup, control-character removal, whitespace collapse",
+    "table_repairs": "Post-extraction structural fix repairs Table 9 (printed p. 54) where Docling shifts the first cell of row 2 onto row 1.",
+    "hard_size_guard": "Chunks exceeding chunk_size_words are split on whitespace boundaries with exact char-offset preservation so no chunk can exceed the embedder's context window.",
+    "front_matter": "Pages listed in excluded_pdf_pages (or up to and including page_offset) are excluded by default; pass --keep-front-matter to index them."
+  },
+  "embedder": {
+    "repo": "litert-community/embeddinggemma-2-text-270m-litert-lm",
+    "file": "embeddinggemma-2-text-270m.litertlm",
+    "dim": 768,
+    "document_prefix": "title: {title} | text: {chunk}",
+    "query_prefix": "task: search result | query: {question}",
+    "normalize": true
+  },
+  "corpora": [
+    {
+      "corpus_id": "asha_hbyc",
+      "file": "asha_hbyc.sqlite",
+      "card": "asha_hbyc.CARD.md",
+      "pdf_filename": "asha-handbook-hbyc.pdf",
+      "title": "Handbook for ASHA on Home Based Care for Young Child (2018)",
+      "publisher": "National Health Systems Resource Centre (NHSRC) & Ministry of Health and Family Welfare, Government of India",
+      "year": 2018,
+      "url": "https://nhsrcindia.org/sites/default/files/2021-05/Handbook%20for%20ASHA%20on%20Home%20Based%20Care%20for%20Young%20Child-English.pdf",
+      "source_sha256": "f05769734153d3ee935060fde2ab6e92b2e39ed5f0d47e9b5c56781b81e5e51d",
+      "source_size_bytes": 9234555,
+      "license": "NHSRC Copyright Policy (https://nhsrcindia.org/copyright-policy) — free reproduction permitted with source acknowledgement.",
+      "scope": "ASHA home-based care for young children (3-15 months): growth monitoring, feeding/breastfeeding/IYCF, WASH, ORS/zinc for diarrhoea, pneumonia/fever/malaria danger signs, IFA/vitamin A, immunization, and referral.",
+      "excluded_pdf_pages": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 112, 113, 114, 115, 116
+      ],
+      "page_offset": 12,
+      "embedder_model": "litert-community/embeddinggemma-2-text-270m-litert-lm/embeddinggemma-2-text-270m.litertlm",
+      "embedder_dim": 768,
+      "notes": "Front matter (PDF pp. 1-12) and blank notes/back cover (PDF pp. 112-116) excluded. Built locally with Docling (do_ocr=False, do_table_structure=True), Table 9 repair, and SemanticChunker (threshold=0.70, chunk_size=512)."
+    }
+  ]
+}

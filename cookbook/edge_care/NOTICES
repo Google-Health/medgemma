@@ -1,0 +1,282 @@
+MedGemma Edge Agent — Third-Party Notices
+=========================================
+
+The code in this folder is licensed under the Apache License, Version 2.0 (see
+LICENSE); committed CC BY 4.0 sample media files are covered by the Creative
+Commons Attribution 4.0 International license included in the repository root
+LICENSE file. This file lists both the committed third-party data (Section D)
+and external models, software, services, documents and terminologies that are
+NOT committed in this repository (downloaded, installed or supplied by you at
+setup or runtime), each under its own terms.
+
+===============================================================================
+A. Models (NOT committed; downloaded by you to your Hugging Face cache)
+===============================================================================
+
+1. MedGemma 2 E4B, LiteRT-LM bundle (the LLM)
+   Source:  https://huggingface.co/litert-community/medgemma-2-e4b-it-litert-lm
+   License: Health AI Developer Foundations (HAI-DEF) Terms of Use
+            https://developers.google.com/health-ai-developer-foundations/terms
+   Notes:   Gated: accept the terms on the model page, then download with
+            `./install.sh` or `python -m medgemma_edge download`. Use is
+            subject to the HAI-DEF Prohibited Use Policy
+            (https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy).
+            HAI-DEF is provided under and subject to the Health AI Developer
+            Foundations Terms of Use found at
+            https://developers.google.com/health-ai-developer-foundations/terms
+
+2. EmbeddingGemma 2 (270M), LiteRT-LM bundle (the embedder)
+   Source:  https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm
+            (base model: https://huggingface.co/google/embeddinggemma-2)
+   License: Apache License, Version 2.0
+   Notes:   Embeds guideline passages and queries. The model card asks that
+            deployments adhere to the Gemma Prohibited Use Policy
+            (https://ai.google.dev/gemma/prohibited_use_policy).
+
+3. MedASR (google/medasr)
+   Source:  https://huggingface.co/google/medasr
+   License: Health AI Developer Foundations (HAI-DEF) Terms of Use
+            https://developers.google.com/health-ai-developer-foundations/terms
+   Notes:   Gated. Used by `python -m medgemma_edge transcribe` ([medasr]
+            extra). Use is subject to the HAI-DEF Prohibited Use Policy. The
+            model card asks users to cite the reference it lists.
+            HAI-DEF is provided under and subject to the Health AI Developer
+            Foundations Terms of Use found at
+            https://developers.google.com/health-ai-developer-foundations/terms
+
+4. Docling layout and table-structure models (local index build only)
+   Source:  https://huggingface.co/docling-project/docling-layout-heron
+            https://huggingface.co/docling-project/docling-models
+   License: Apache License, Version 2.0 (docling-layout-heron);
+            CDLA-Permissive-2.0 and Apache License, Version 2.0
+            (docling-models)
+   Notes:   Docling downloads them when it builds the local guideline index.
+            With `--ocr`, Docling also downloads RapidOCR models
+            (https://www.modelscope.cn/models/RapidAI/RapidOCR, Apache License,
+            Version 2.0).
+
+===============================================================================
+B. Software you install (NOT committed; pip and install.sh); used unmodified
+===============================================================================
+
+5. LiteRT-LM (litert-lm-api)
+   Source:  https://github.com/google-ai-edge/LiteRT-LM
+   License: Apache License, Version 2.0
+   Notes:   Runs the LLM and the embedder in-process.
+
+6. huggingface_hub
+   Source:  https://github.com/huggingface/huggingface_hub
+   License: Apache License, Version 2.0
+   Notes:   Downloads the model bundles and the MedASR weights into the local
+            Hugging Face cache.
+
+7. pypdfium2 and Pillow ([pdf] extra)
+   Source:  https://github.com/pypdfium2-team/pypdfium2
+            https://github.com/python-pillow/Pillow
+   License: Apache-2.0 or BSD-3-Clause (pypdfium2; its wheels bundle PDFium
+            under PDFium's licenses) / MIT-CMU (Pillow)
+   Notes:   Render PDF pages for `extract` and `mdt`.
+
+8. Docling, Chonkie, NumPy and pypdf ([guidelines-build] extra)
+   Source:  https://github.com/docling-project/docling
+            https://github.com/chonkie-inc/chonkie
+            https://github.com/numpy/numpy
+            https://github.com/py-pdf/pypdf
+   License: MIT (Docling, Chonkie) / BSD-3-Clause, with bundled components
+            under 0BSD, MIT, Zlib and CC0-1.0 (NumPy) / BSD-3-Clause (pypdf)
+   Notes:   Extract and chunk the guideline PDF when the local index is
+            built. Docling's own dependencies include PyTorch (entry 9) and,
+            through RapidOCR, opencv-python-headless, whose wheels bundle
+            FFmpeg under the GNU LGPL v2.1. If Docling is not installed or
+            fails, the build runs the system `pdftotext` program (Poppler,
+            GNU GPL) as a separate process when it is installed, and
+            otherwise uses pypdf.
+
+9. PyTorch and Hugging Face transformers ([medasr] extra; PyTorch is also a
+   Docling dependency)
+   Source:  https://github.com/pytorch/pytorch
+            https://github.com/huggingface/transformers
+   License: BSD-3-Clause, with bundled components under further permissive
+            licenses (PyTorch) / Apache License, Version 2.0 (transformers)
+   Notes:   Run MedASR for `transcribe`. On Linux, the default PyTorch wheels
+            from PyPI also install NVIDIA CUDA libraries under NVIDIA's
+            license terms; the CPU-only wheel index
+            (https://download.pytorch.org/whl/cpu) does not.
+
+10. pytest, ruff and mypy ([dev] extra)
+    Source:  https://github.com/pytest-dev/pytest
+             https://github.com/astral-sh/ruff
+             https://github.com/python/mypy
+    License: MIT
+    Notes:   Development and testing only.
+
+11. Google Health Medical Data Toolkit v2.0.0 and google-fhir (install.sh)
+    Source:  https://github.com/Google-Health/medical-data-toolkit
+             https://github.com/google/fhir-py
+    License: Apache License, Version 2.0
+    Notes:   `python -m medgemma_edge mdt` runs the toolkit's
+             document_to_fhir pipeline. install.sh clones the toolkit into a
+             directory you choose (default ~/medical-data-toolkit), including
+             its LICENSE and third-party IP notices file, and installs
+             google-fhir-core and google-fhir-r4 0.11.0 and the packages in
+             the toolkit's requirements-core.txt: absl-py (Apache-2.0);
+             annotated-types, immutabledict, pydantic, pydantic-core, PyYAML,
+             six, stringcase and typing-inspection (MIT); antlr4-python3-
+             runtime, pandas and protobuf (BSD-3-Clause); python-dateutil
+             (Apache-2.0 and BSD-3-Clause); typing-extensions (PSF-2.0); and
+             NumPy, Pillow and pypdfium2 (entries 7 and 8). To build coding
+             knowledge bases it also installs requirements-kb.txt: google-auth,
+             google-genai, requests and tenacity (Apache-2.0), litellm (MIT),
+             tqdm (MPL-2.0 and MIT), and their dependencies, which include
+             certifi (MPL-2.0), regex (Apache-2.0 and CNRI-Python) and
+             aiohappyeyeballs (PSF-2.0).
+
+===============================================================================
+C. Services (NOT committed; called only when you supply an API key)
+===============================================================================
+
+12. Hosted LLM API for building coding knowledge bases (install.sh step 4)
+    Terms:   Google APIs Terms of Service (https://developers.google.com/terms),
+             Gemini API Additional Terms of Service
+             (https://ai.google.dev/gemini-api/terms), and the Generative AI
+             Prohibited Use Policy
+             (https://policies.google.com/terms/generative-ai/use-policy)
+    Notes:   Used only when you build the Lab LOINC or SNOMED CT vaccine
+             knowledge bases with API_KEY (or GEMINI_API_KEY) set. With the
+             default MDT_KB_CLIENT_TYPE=gemma, the toolkit sends LOINC records,
+             or SNOMED CT codes and terms, from your files to the Gemini API
+             (model gemma-4-26b-a4b-it). Other client types send them to the
+             provider you configure, under that provider's terms. Check that
+             your LOINC and SNOMED CT licences allow this, and how the service
+             may use the content you submit.
+
+===============================================================================
+D. Data in this folder (details in data/ATTRIBUTION.md)
+===============================================================================
+
+13. Chest X-ray: TCIA RIDER Pilot collection, through NCI Imaging Data Commons
+    File:    data/cxr_patient-001.jpg (converted from DICOM)
+    License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    Notes:   Lung Image Database Consortium (LIDC). (2023) RIDER Pilot
+             [Data set]. The Cancer Imaging Archive (TCIA).
+             https://doi.org/10.7937/m87f-mz83
+             Use is also subject to the TCIA Data Usage Policy and
+             Restrictions
+             (https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/).
+
+14. HumynLabs Medical Prescription English Audio Dataset
+    File:    data/sample_audio_interview.wav (converted to 16 kHz mono)
+    Source:  https://huggingface.co/datasets/HumynLabs/medical-prescription-english-audio
+    License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+15. Synthetic documents and image
+    Files:   data/hplc_lab_report.jpg, data/documents/*
+    Notes:   Created for this repository with generative AI (Gemini); all
+             people, identifiers and values are fictional. They print codes
+             from LOINC (entry 17) and ICD-10 (entry 19).
+
+===============================================================================
+E. Document downloaded by you at setup (NOT committed in this repository)
+===============================================================================
+
+16. Handbook for ASHA on Home Based Care for Young Child (2018)
+    Source:  https://nhsrcindia.org/sites/default/files/2021-05/Handbook%20for%20ASHA%20on%20Home%20Based%20Care%20for%20Young%20Child-English.pdf
+    Terms:   NHSRC Copyright Policy (https://nhsrcindia.org/copyright-policy):
+             material may be reproduced free of charge without specific
+             permission, provided it is reproduced accurately, not used in a
+             derogatory manner or in a misleading context, and its source is
+             prominently acknowledged when published or issued to others. The
+             permission does not extend to material identified as the
+             copyright of a third party.
+    Notes:   Published by the National Health Systems Resource Centre (NHSRC)
+             and the Child Health Division, Ministry of Health and Family
+             Welfare, Government of India. The handbook PDF is not in this
+             repository: setup downloads it locally, checks the SHA-256 digest
+             in data/guidelines/MANIFEST.json, and indexes it into
+             $EDGE_GUIDELINE_DIR (default ~/.cache/medgemma_edge/guidelines).
+             src/medgemma_edge/guideline_index.py and tests/test_guidelines.py
+             contain only minimal Table 9 column/row heading marker strings to
+             test a PDF table-row repair regex. The questions in
+             scripts/benchmark_questions.json were written for this repository
+             and cite page numbers only.
+
+===============================================================================
+F. Terminologies and standards (datasets NOT distributed in this repository)
+===============================================================================
+
+17. LOINC
+    Source:  https://loinc.org
+    Terms:   LOINC License (https://loinc.org/license)
+    Notes:   Underlying LOINC datasets are not distributed in this repository;
+             the LOINC files used to build coding knowledge bases are supplied
+             by you. Synthetic sample documents (data/documents/sample_lab_report.pdf
+             and page 1 of mixed_records_1001.pdf), recipes/document_extraction.md,
+             and a single-row synthetic unit-test fixture in tests/test_mdt.py
+             reference individual LOINC code identifiers only (such as 718-7).
+             The LOINC/RSNA Radiology Playbook also contains RadLex content,
+             licensed by the Radiological Society of North America
+             (https://www.rsna.org/uploadedFiles/RSNA/Content/Informatics/RadLex_License_Agreement_and_Terms_of_Use_V2_Final.pdf).
+
+             This material contains reference to LOINC (http://loinc.org).
+             LOINC is copyright © Regenstrief Institute, Inc. and the Logical
+             Observation Identifiers Names and Codes (LOINC) Committee and is
+             available at no cost under the license at
+             http://loinc.org/license. LOINC® is a registered United States
+             trademark of Regenstrief Institute, Inc.
+
+18. SNOMED CT
+    Source:  https://www.snomed.org/get-snomed
+    Terms:   SNOMED International Affiliate Licence, or the licence of your
+             national release centre
+    Notes:   Underlying SNOMED CT datasets are not distributed in this
+             repository; this folder contains no SNOMED CT content. The files
+             used to build coding knowledge bases are supplied by you.
+             SNOMED CT® was originally created by the College of American
+             Pathologists. "SNOMED" and "SNOMED CT" are registered trademarks
+             of SNOMED International.
+
+19. ICD-10
+    Source:  https://www.who.int/standards/classifications/classification-of-diseases
+    Notes:   Synthetic data/documents/health_card_1001.pdf (and .png)
+             references the ICD-10 code identifiers B20, I10 and B54; no
+             ICD-10 dataset is distributed in this repository. ICD-10 is
+             published by the World Health Organization.
+
+20. HL7® FHIR®
+    Source:  https://hl7.org/fhir/R4/
+    Notes:   `mdt` produces HL7® FHIR® R4 Bundles through the Medical Data
+             Toolkit. HL7, FHIR and the FHIR [FLAME DESIGN] are the
+             registered trademarks of Health Level Seven International and
+             their use does not constitute endorsement by HL7.
+
+===============================================================================
+G. Public clinical references (bibliographic citations only; no copied content)
+===============================================================================
+
+The calculator tools in src/medgemma_edge/tools/ are original Apache-2.0
+implementations of public factual formulas and categories made to demonstrate
+tool calling (check_general_wellbeing is an illustrative non-clinical rule
+table). No text, tables, figures, or other copyrighted expression from the
+publications below is included in this repository; they are cited solely as
+bibliographic references for the underlying public criteria.
+- Inker LA, et al. New creatinine- and cystatin C-based equations to estimate
+  GFR without race. N Engl J Med. 2021;385:1737-49 (CKD-EPI 2021).
+- KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of
+  Chronic Kidney Disease (GFR categories).
+  https://kdigo.org/wp-content/uploads/2017/02/KDIGO_2012_CKD_GL.pdf
+
+-------------------------------------------------------------------------------
+
+DISCLAIMER: Educational starting points, not a complete or verified solution.
+This codebase shows software techniques for narrow technical problems. The code
+is not production-grade nor validated for clinical use. To use the code, you
+need to set up your runtime environment, adapt it to your programming
+language (it is written in Python), and run it against your own instance of
+HAI-DEF models that you have separately fine-tuned, localized, and evaluated
+according to your requirements. The code in this repository is licensed under
+Apache 2.0, while use of MedGemma or other HAI-DEF model weights remains
+governed by the HAI-DEF Terms of Use
+(https://developers.google.com/health-ai-developer-foundations/terms) and
+Prohibited Use Policy
+(https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy).
+See the Disclaimer section of README.md.

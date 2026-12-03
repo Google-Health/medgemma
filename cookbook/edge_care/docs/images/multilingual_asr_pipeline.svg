@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 138" width="840" height="138" role="img" aria-label="Multilingual speech pipeline differentiating data from models: Audio signal (data) to Internationalized MedASR* (model) to Text (data) to English Translator Model outside of this cookbook (model) to MedGemma (model). * Internationalization is outside of this cookbook; see the MedASR fine-tuning tutorial.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <g font-family="Google Sans, Roboto, Arial, sans-serif">
+    <rect x="2" y="2" width="836" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+
+    <!-- Minimal legend -->
+    <rect x="19" y="15" width="20" height="12" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="45" y="24.5" font-size="10.5" fill="#64748B" font-weight="500">Data</text>
+    <rect x="89" y="15" width="20" height="12" rx="3" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.4"/>
+    <text x="115" y="24.5" font-size="10.5" fill="#64748B" font-weight="500">Model</text>
+
+    <!-- Data: Audio signal -->
+    <rect x="19" y="54" width="102" height="34" rx="17" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="70" y="75" font-size="12" fill="#334155" font-weight="500" text-anchor="middle">Audio signal</text>
+
+    <line x1="125" y1="71" x2="149" y2="71" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Model: Internationalized MedASR* -->
+    <rect x="153" y="45" width="192" height="52" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="249" y="75" font-size="12.5" fill="#1D4ED8" font-weight="700" text-anchor="middle">Internationalized MedASR*</text>
+
+    <line x1="349" y1="71" x2="373" y2="71" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Data: Text -->
+    <rect x="377" y="54" width="64" height="34" rx="17" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="409" y="75" font-size="12" fill="#334155" font-weight="500" text-anchor="middle">Text</text>
+
+    <line x1="445" y1="71" x2="469" y2="71" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Model (external): English Translator Model -->
+    <rect x="473" y="45" width="196" height="52" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="571" y="67" font-size="12.5" fill="#1D4ED8" font-weight="700" text-anchor="middle">English Translator Model</text>
+    <text x="571" y="84" font-size="10.5" fill="#475569" font-weight="400" text-anchor="middle">(outside of this cookbook)</text>
+
+    <line x1="673" y1="71" x2="697" y2="71" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <!-- Model: MedGemma -->
+    <rect x="701" y="45" width="120" height="52" rx="8" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.5"/>
+    <text x="761" y="75" font-size="12.5" fill="#1D4ED8" font-weight="700" text-anchor="middle">MedGemma</text>
+
+    <!-- Footnote -->
+    <text x="19" y="121" font-size="10.5" fill="#64748B" font-weight="400">* Internationalization is outside of this cookbook; see the MedASR fine-tuning tutorial.</text>
+  </g>
+</svg>
