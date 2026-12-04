@@ -19,6 +19,7 @@ the model as a tool; the type hints and the ``Args:`` section become the tool sc
 them accurate and well-typed.
 """
 
+import math
 from typing import Any
 
 from medgemma_edge.tools.common import TOOL_DISCLAIMER
@@ -40,8 +41,10 @@ def calculate_bmi(weight_kg: float, height_cm: float, age_years: int = -1) -> di
     try:
         weight_kg, height_cm = float(weight_kg), float(height_cm)
         age_years = int(float(age_years))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return {"error": "weight_kg, height_cm and age_years must be numbers"}
+    if not math.isfinite(weight_kg) or not math.isfinite(height_cm):
+        return {"error": "weight_kg and height_cm must be positive"}
     if weight_kg <= 0 or height_cm <= 0:
         return {"error": "weight_kg and height_cm must be positive"}
     if age_years < -1:
@@ -96,8 +99,10 @@ def calculate_egfr(creatinine_mg_dl: float, age_years: int, sex: str) -> dict[st
     """
     try:
         creatinine_mg_dl, age_years = float(creatinine_mg_dl), int(float(age_years))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return {"error": "creatinine_mg_dl and age_years must be numbers"}
+    if not math.isfinite(creatinine_mg_dl):
+        return {"error": "creatinine_mg_dl and age_years must be positive"}
     if creatinine_mg_dl <= 0 or age_years <= 0:
         return {"error": "creatinine_mg_dl and age_years must be positive"}
     if age_years < 18:
