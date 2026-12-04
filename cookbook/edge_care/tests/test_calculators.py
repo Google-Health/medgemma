@@ -32,7 +32,16 @@ class TestBMI:
         assert result["category"] == "Obese class I"
 
     @pytest.mark.parametrize(
-        "kwargs", [{"weight_kg": 0, "height_cm": 175}, {"weight_kg": "x", "height_cm": 175}]
+        "kwargs",
+        [
+            {"weight_kg": 0, "height_cm": 175},
+            {"weight_kg": "x", "height_cm": 175},
+            {"weight_kg": float("nan"), "height_cm": 175},
+            {"weight_kg": float("inf"), "height_cm": 175},
+            {"weight_kg": 70, "height_cm": float("inf")},
+            {"weight_kg": 70, "height_cm": float("nan")},
+            {"weight_kg": "nan", "height_cm": 175},
+        ],
     )
     def test_invalid_inputs(self, kwargs):
         assert "error" in calculate_bmi(**kwargs)
@@ -55,7 +64,7 @@ class TestBMI:
         assert result["category"] == "Normal weight"
         assert "note" not in result
 
-    @pytest.mark.parametrize("age", [-2, "x"])
+    @pytest.mark.parametrize("age", [-2, "x", "inf", float("inf"), float("-inf"), float("nan")])
     def test_invalid_age(self, age):
         assert "error" in calculate_bmi(weight_kg=70.0, height_cm=175.0, age_years=age)
 
@@ -84,6 +93,10 @@ class TestEGFR:
     def test_invalid_numbers(self):
         assert "error" in calculate_egfr(creatinine_mg_dl=-1, age_years=40, sex="male")
         assert "error" in calculate_egfr(creatinine_mg_dl="abc", age_years=40, sex="male")
+        assert "error" in calculate_egfr(creatinine_mg_dl=float("nan"), age_years=40, sex="male")
+        assert "error" in calculate_egfr(creatinine_mg_dl=float("inf"), age_years=40, sex="male")
+        assert "error" in calculate_egfr(creatinine_mg_dl=0.9, age_years="inf", sex="male")
+        assert "error" in calculate_egfr(creatinine_mg_dl=0.9, age_years=float("nan"), sex="male")
 
     @pytest.mark.parametrize("age", [1, 17])
     def test_children_are_refused(self, age):
