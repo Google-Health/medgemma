@@ -27,6 +27,7 @@
 | Notebook | Description |
 | --- | --- |
 | [Clinical literature retrieval and grounding](clinical_literature_retrieval_and_grounding.ipynb) | Example of retrieving peer-reviewed PubMed Central Open Access literature with EmbeddingGemma and synthesizing grounded clinical answers with inline citations. |
+| [Agentic FHIR question answering with the FHIR MCP Server](fhir_agent_with_mcp_and_hugging_face.ipynb) | Example of letting MedGemma 2 answer questions about patient records by calling read-only FHIR tools through the open-source FHIR MCP Server, started from the notebook, against any FHIR R4 server. |
 
 ## Evaluation
 
