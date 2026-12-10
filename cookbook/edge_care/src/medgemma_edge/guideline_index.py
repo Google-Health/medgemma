@@ -1438,8 +1438,8 @@ def _ensure_corpus_index(
             f"Manifest entry {corpus.metadata.corpus_id!r} is missing required "
             "'source_sha256' checksum"
         )
-    _require_build_deps(extractor=extractor)
     pdf_dest = _resolve_confined_path(target_dir, corpus.pdf_filename, "pdf_filename")
+    _require_build_deps(extractor=extractor)
     max_bytes = (
         corpus.source_size_bytes
         if corpus.source_size_bytes is not None

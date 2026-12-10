@@ -673,8 +673,13 @@ def test_ensure_guideline_indexes_download_and_build(
     ],
 )
 def test_ensure_guideline_indexes_rejects_unsafe_manifest(
-    tmp_path: Path, corpus_entry: dict[str, Any], error_pattern: str
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    corpus_entry: dict[str, Any],
+    error_pattern: str,
 ) -> None:
+    # Unsafe paths must be rejected whether or not [guidelines-build] is installed.
+    monkeypatch.setattr(guideline_index.importlib.util, "find_spec", lambda name: None)
     manifest_path = tmp_path / "bad_manifest.json"
     manifest_path.write_text(
         json.dumps(
