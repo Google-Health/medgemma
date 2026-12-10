@@ -1036,6 +1036,46 @@ class GenericDicomHandlerTest(parameterized.TestCase):
         list(results[0].acquision_data_source_iterator), expected
     )
 
+  @parameterized.named_parameters([
+      dict(testcase_name='missing_modality_tag', modality_value=None),
+      dict(testcase_name='empty_modality_tag', modality_value=''),
+  ])
+  def test_process_single_mri_volume_inferred_modality(self, modality_value):
+    temp_dir = self.create_tempdir()
+    dicom_paths = []
+    for index in range(1, 5):
+      with pydicom.dcmread(
+          test_utils.testdata_path('ct', 'test_series', 'image0.dcm')
+      ) as test_dcm:
+        if modality_value is None:
+          del test_dcm['Modality']
+        else:
+          test_dcm.Modality = modality_value
+        test_dcm.SOPClassUID = '1.2.840.10008.5.1.4.1.1.4'
+        test_dcm.PixelData = np.full(
+            (512, 512), index, dtype=np.uint16
+        ).tobytes()
+        dcm_path = os.path.join(temp_dir, f'test{index}.dcm')
+        test_dcm.save_as(dcm_path)
+        dicom_paths.append(dcm_path)
+    results = list(
+        _generic_dicom_handler.process_files(
+            [], {}, abstract_handler.InputFileIterator(dicom_paths)
+        )
+    )
+    self.assertLen(results, 1)
+    self.assertEqual(
+        results[0].acquision_data_source,
+        abstract_data_accessor.AccessorDataSource.DICOM_MRI_VOLUME,
+    )
+    expected = [
+        np.full((512, 512, 1), int(round(v / 3 * 255)), dtype=np.uint8)
+        for v in range(4)
+    ]
+    np.testing.assert_array_equal(
+        list(results[0].acquision_data_source_iterator), expected
+    )
+
   def test_process_mri_ct_mri(self):
     temp_dir = self.create_tempdir()
     dicom_paths = []
