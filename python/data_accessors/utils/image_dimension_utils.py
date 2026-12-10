@@ -187,7 +187,7 @@ def get_projected_patch(
         projected_read_width=pc.width,
         projected_read_height=pc.height,
         rescale_width=pc.width,
-        rescale_height=pc.width,
+        rescale_height=pc.height,
         clip_start_x=0,
         clip_start_y=0,
     )
