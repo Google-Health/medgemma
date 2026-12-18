@@ -908,20 +908,6 @@ class MedGemmaPredictor:
 
     # Sort out whether this is a singular request or multiple instances.
     if INSTANCES_KEY in prediction_input:
-      if len(prediction_input[INSTANCES_KEY]) == 1:
-        try:
-          if self._instance_validator is not None:
-            self._instance_validator.validate(
-                prediction_input[INSTANCES_KEY][0]
-            )
-        except jsonschema.exceptions.ValidationError as e:
-          cloud_logging_client.warning('Input validation failed')
-          return {'error': str(e)}
-        return {
-            PREDICTIONS_KEY: self._single_predict(
-                prediction_input[INSTANCES_KEY][0], model
-            )
-        }
       try:
         if self._instance_validator is not None:
           for instance in prediction_input[INSTANCES_KEY]:
